@@ -1,0 +1,47 @@
+{
+  "name": "solana-arbitrage-ultra-mev-bot-v3",
+  "version": "3.0.0",
+  "description": "High-performance Solana MEV arbitrage bot and runtime platform",
+  "main": "dist/index.js",
+  "scripts": {
+    "predev": "node -e \"const fs = require('fs'); const path = 'node_modules/rpc-websockets/node_modules/uuid'; if (fs.existsSync(path)) fs.rmSync(path, { recursive: true, force: true });\"",
+    "dev": "ts-node src/index.ts",
+    "dev:all": "concurrently \"npm run dev\" \"npm run dashboard:dev\"",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "ts-node src/tests/runner.ts",
+    "dashboard:dev": "npm --prefix src/dashboard run dev",
+    "dashboard:build": "npm --prefix src/dashboard build",
+    "dashboard:start": "npm --prefix src/dashboard start"
+  },
+  "dependencies": {
+    "@solana/spl-token": "^0.4.6",
+    "@solana/web3.js": "^1.91.8",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "prom-client": "^15.1.2",
+    "redis": "^4.6.14",
+    "winston": "^3.13.0",
+    "ws": "^8.17.0",
+    "yaml": "^2.4.2",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/bs58": "^4.0.4",
+    "@types/express": "^4.17.21",
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.12.12",
+    "@types/ws": "^8.5.10",
+    "concurrently": "^9.2.1",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.4",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "overrides": {
+    "rpc-websockets": {
+      "uuid": "9.0.1"
+    },
+    "uuid": "9.0.1"
+  }
+}

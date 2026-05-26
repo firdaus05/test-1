@@ -1,0 +1,47 @@
+network: mainnet-beta
+mockMode: true
+scanIntervalMs: 500
+maxConcurrentScans: 5
+minProfitSol: 0.05
+maxSlippageBps: 50
+
+jito:
+  enabled: true
+  blockEngineUrl: https://tokyo.mainnet.block-engine.jito.wtf
+  tipWallet: Cw8CFyM9F5yXC17FvsWoPBVJz8y2dBf3DXvFmafvwueq
+  defaultTipSol: 0.001
+  maxTipSol: 0.05
+  tipPercentOfProfit: 0.10
+
+rpc:
+  urls:
+    - https://api.mainnet-beta.solana.com
+    - https://solana-api.projectserum.com
+  healthCheckIntervalMs: 5000
+  timeoutMs: 3000
+
+wallets:
+  encryptedKeys: []
+  rotationStrategy: rotating
+  maxGasBudgetSol: 1.0
+
+safety:
+  cooldownPeriodMs: 5000
+  maxDailyLossSol: 5.0
+  duplicateExecutionWindowMs: 2000
+  minLiquidityUsd: 10000
+  tokenBlacklist:
+    - DezXAZ8z7PnrFcESrpVtG1Eb8t22LYt94p7vZQXDG5A
+  tokenWhitelist:
+    - So11111111111111111111111111111111111111112
+    - EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v
+    - Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB
+    - mSoLzZy4nWUNpoNWwJg8tTXNMu8gmL2FD87pCAw6gaj
+    - J1toso2Cf6kyStkg79qg7pWsxusec76u58CUAMJfxs43
+
+strategy:
+  preset: balanced
+  aiScoringEnabled: true
+  dynamicSpreadThreshold: true
+  volatilityAwareExecution: true
+  liquidityImpactPrediction: true

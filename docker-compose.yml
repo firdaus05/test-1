@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  bot-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mev_bot_engine
+    environment:
+      - PORT=3001
+      - LOG_LEVEL=info
+      - MOCK_MODE=true
+    ports:
+      - "3001:3001"
+    depends_on:
+      - cache-redis
+    restart: always
+
+  cache-redis:
+    image: redis:7-alpine
+    container_name: mev_bot_redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  dashboard:
+    build:
+      context: ./src/dashboard
+      dockerfile: Dockerfile
+    container_name: mev_bot_dashboard
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+    depends_on:
+      - bot-engine
+    restart: always
